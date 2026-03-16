@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuẩn bị Tết</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4efe6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:600px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+.header{
+    background:#d82c2c;
+    color:white;
+    text-align:center;
+    padding:25px 20px;
+}
+
+.header h1{
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.header p{
+    opacity:0.9;
+}
+
+.todo-list{
+    padding:25px;
+}
+
+.todo-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#FFF8E2;
+    padding:16px 20px;
+    border-radius:12px;
+    margin-bottom:18px;
+    position:relative;
+}
+
+.todo-item::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:6px;
+    background:#f28c28;
+    border-radius:12px 0 0 12px;
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+    color:#444;
+}
+
+.status{
+    color:#777;
+    font-style:italic;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    border-top:1px solid #ddd;
+    color:#777;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>Chuẩn bị Tết Nguyên Đán</h1>
+<p>Danh sách việc cần làm</p>
+</div>
+
+<div class="todo-list" id="todoList"></div>
+
+<div class="footer">
+Đã lưu vào localStorage lần đầu tiên • Refresh trang để kiểm tra
+</div>
+
+</div>
+
+<script>
+const todos = [
+{ id: 1, task: "Mua bánh chưng", done: false },
+{ id: 2, task: "Dọn nhà đón Tết", done: false },
+{ id: 3, task: "Gói bánh chưng", done: false },
+{ id: 4, task: "Trang trí nhà cửa", done: false },
+];
+
+const todoList = document.getElementById("todoList");
+
+function renderTodos(list){
+
+    todoList.innerHTML = "";
+
+    list.forEach(todo => {
+
+        const div = document.createElement("div");
+        div.className = "todo-item";
+
+        div.innerHTML = `
+        <span>🌸 ${todo.task}</span>
+        <span class="status">${todo.done ? "Đã làm" : "Chưa làm"}</span>
+        `;
+
+        todoList.appendChild(div);
+
+    });
+}
+
+renderTodos(todos);
+
+if (!localStorage.getItem("myTodos")) {
+localStorage.setItem("myTodos", JSON.stringify(todos));
+}
+</script>
+
+</body>
+</html>
